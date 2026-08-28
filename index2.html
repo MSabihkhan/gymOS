@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GymOS — Multi-Gym Management &amp; Attendance Platform | Proposal</title>
+<meta name="description" content="A proposal for GymOS: a multi-tenant SaaS that runs unlimited gyms, branches, memberships and QR-based attendance from one platform. Fixed scope, 8-week delivery." />
+<meta name="theme-color" content="#07080b" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<div class="nav-wrap" id="navWrap">
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="brand-mark">G</span> GymOS</a>
+      <div class="nav-links">
+        <a href="#problem">Why now</a>
+        <a href="#product">Product</a>
+        <a href="#scope">Scope</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#investment">Investment</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Start the project</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top">
+  <div class="backdrop" aria-hidden="true"><span class="glow-line"></span></div>
+
+  <div class="container hero-inner">
+    <div class="hero-tag"><b>Proposal</b> Job #229 · Multi-Gym Management &amp; Attendance SaaS</div>
+    <h1>Run every gym, branch <br />and member from <span class="accent">one platform.</span></h1>
+    <p class="hero-sub">
+      GymOS is a multi-tenant system for gym operators. One codebase serves unlimited gyms,
+      each with its own branches, staff, members and memberships — and QR check-in that
+      turns the front door into an attendance log without buying a single piece of hardware.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#product">See the walkthrough</a>
+      <a class="btn btn-ghost" href="#investment">Scope &amp; investment</a>
+    </div>
+    <div class="hero-meta">
+      <span>8-week delivery</span>
+      <span>Fixed-price scope</span>
+      <span>Installable PWA — no app store</span>
+    </div>
+  </div>
+
+  <div class="hero-stage">
+    <div class="container">
+      <div class="hero-device">
+        <div class="app-frame">
+          <div class="app-topbar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="app-url">app.gymos.io/dashboard</span>
+          </div>
+          <div class="app-body">
+            <aside class="app-side">
+              <div class="side-brand"><span class="brand-mark">G</span> GymOS</div>
+              <div class="side-item active"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg> Dashboard</div>
+              <div class="side-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg> Check-ins</div>
+              <div class="side-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M17 11a3 3 0 1 0-2-5.2M18 20a5 5 0 0 0-3-4.6"/></svg> Members</div>
+              <div class="side-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg> Memberships</div>
+              <div class="side-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 20V10M12 20V4M19 20v-7"/></svg> Reports</div>
+              <div class="side-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg> Branches</div>
+              <div class="side-foot">
+                <div class="avatar">SR</div>
+                <div><b>Sara R.</b><small>Owner · Elite Fitness</small></div>
+              </div>
+            </aside>
+            <main class="app-main">
+              <div class="app-title-row"><h4>Gym overview</h4><span class="chip">Main Branch</span></div>
+              <div class="stat-grid">
+                <div class="stat-card"><small>Active members</small><b>1,248</b><em class="up">+4.2% this month</em></div>
+                <div class="stat-card"><small>Check-ins today</small><b>312</b><em class="up">live</em></div>
+                <div class="stat-card warn"><small>Expiring in 7 days</small><b>27</b><em>reminders sent</em></div>
+                <div class="stat-card"><small>Monthly revenue</small><b>18.4k</b><em class="up">+2.9%</em></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><b>Attendance — last 7 days</b><span class="legend"><i></i>Check-ins <u></u>Check-outs</span></div>
+                <div class="bars">
+                  <div class="bar-col"><i style="--h:55%"></i><u style="--h:48%"></u><span>M</span></div>
+                  <div class="bar-col"><i style="--h:78%"></i><u style="--h:70%"></u><span>T</span></div>
+                  <div class="bar-col"><i style="--h:64%"></i><u style="--h:60%"></u><span>W</span></div>
+                  <div class="bar-col"><i style="--h:88%"></i><u style="--h:80%"></u><span>T</span></div>
+                  <div class="bar-col"><i style="--h:72%"></i><u style="--h:66%"></u><span>F</span></div>
+                  <div class="bar-col"><i style="--h:40%"></i><u style="--h:35%"></u><span>S</span></div>
+                  <div class="bar-col"><i style="--h:30%"></i><u style="--h:26%"></u><span>S</span></div>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-fade" aria-hidden="true"></div>
+  </div>
+</header>
+
+<!-- ============================ PROOF STRIP ============================ -->
+<section class="proof">
+  <div class="container">
+    <div class="proof-grid">
+      <div class="proof-cell reveal"><b>12 / 12</b><small>Requirements from the brief, all in scope</small></div>
+      <div class="proof-cell reveal" style="--d:60ms"><b>8 weeks</b><small>Foundation to launch, phased</small></div>
+      <div class="proof-cell reveal" style="--d:120ms"><b>Unlimited</b><small>Gyms and branches on one codebase</small></div>
+      <div class="proof-cell reveal" style="--d:180ms"><b>PKR 6,00,000</b><small>Fixed MVP quotation, negotiable on scope</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROBLEM ============================ -->
+<section class="pad" id="problem">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">The problem</p>
+      <h2>Gyms don't lose money on <br />equipment. They lose it on admin.</h2>
+      <p class="section-sub">
+        Three things quietly drain a multi-branch gym every month. GymOS is built specifically
+        around removing them — not around a feature list.
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="pain reveal">
+        <div class="pain-label">Leak 01</div>
+        <h3>Memberships lapse in silence</h3>
+        <p>Renewals live in a register or a spreadsheet. Nobody sees an expiry until the member has already stopped showing up — and by then winning them back costs more than keeping them.</p>
+        <div class="fix">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>A nightly job flags every expiry window and sends the reminder before the lapse.</span>
+        </div>
+      </div>
+
+      <div class="pain reveal" style="--d:70ms">
+        <div class="pain-label">Leak 02</div>
+        <h3>Attendance is guesswork</h3>
+        <p>Paper sign-in sheets and manual registers can't tell you your peak hour, your quietest branch, or which members stopped coming three weeks ago. Staffing and pricing decisions get made on instinct.</p>
+        <div class="fix">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Every entry and exit becomes a timestamped event you can report on.</span>
+        </div>
+      </div>
+
+      <div class="pain reveal" style="--d:140ms">
+        <div class="pain-label">Leak 03</div>
+        <h3>Each branch is its own island</h3>
+        <p>Separate books per location mean no single view of the business, no comparison between branches, and no clean way to add the next gym without repeating the whole setup.</p>
+        <div class="fix">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>One tenant-scoped platform: onboarding gym number fifty costs the same as number two.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WALKTHROUGH ============================ -->
+<section class="walk rule" id="product">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">Product walkthrough</p>
+      <h2>Six modules. One clean build.</h2>
+      <p class="section-sub">Scroll each checkpoint. The panel stays with you, and every screen is annotated with how it is actually engineered.</p>
+    </div>
+
+    <div class="scrolly">
+      <!-- ---------- steps ---------- -->
+      <div class="steps-col">
+        <article class="step is-active" data-screen="dashboard" data-target="dash-chart"
+          data-note="One database, tenant-scoped rows. Every core table carries <code>gym_id</code> and <code>branch_id</code>, and each query is filtered by tenant at the ORM layer — cheap for the MVP, upgradeable to schema-per-tenant if the client scales.">
+          <div class="step-num">01 / 06</div>
+          <h3>Admin dashboard</h3>
+          <p>Owners land on a live operational view: active members, today's check-ins, memberships about to lapse and revenue — filtered per branch or rolled up across the gym.</p>
+          <ul><li>per-branch filter</li><li>live counters</li><li>role-aware</li></ul>
+        </article>
+
+        <article class="step" data-screen="member" data-target="member-feed"
+          data-note="A member record stores profile, plan and status under its gym's scope. The activity feed is a direct read of timestamped attendance events tied to that <code>member_id</code> — no separate reporting table to fall out of sync.">
+          <div class="step-num">02 / 06</div>
+          <h3>Member registration &amp; profiles</h3>
+          <p>Front-desk registration in under a minute, or self-signup from the member's own phone. Each profile carries the plan, the renewal date and the complete visit history.</p>
+          <ul><li>front-desk or self-signup</li><li>full visit history</li><li>photo &amp; contact</li></ul>
+        </article>
+
+        <article class="step" data-screen="memberships" data-target="ms-alert"
+          data-note="A scheduled job runs nightly against renewal dates. Memberships entering the expiry window trigger automated email or SMS reminders and surface in the dashboard — the follow-up happens whether or not staff remember.">
+          <div class="step-num">03 / 06</div>
+          <h3>Membership &amp; expiry tracking</h3>
+          <p>Plans, renewals, upgrades and lapses in one place. Automated reminders fire ahead of expiry so revenue doesn't quietly walk out of the building.</p>
+          <ul><li>plans &amp; upgrades</li><li>nightly expiry sweep</li><li>email / SMS reminders</li></ul>
+        </article>
+
+        <article class="step" data-screen="qr" data-target="qr-scan"
+          data-note="Each branch displays a QR encoding a signed, rotating branch token. On scan the backend verifies the signature, confirms an active membership, then writes a timestamped check-in. An exit scan closes the session. Because the token rotates and is signed, a photographed QR is worthless.">
+          <div class="step-num">04 / 06</div>
+          <h3>QR check-in and check-out</h3>
+          <p>The member opens the PWA and scans the code at the entrance. Validation is server-side and takes milliseconds. No turnstiles, no card readers, no hardware budget.</p>
+          <ul><li>signed rotating token</li><li>server-side validation</li><li>zero hardware</li></ul>
+        </article>
+
+        <article class="step" data-screen="analytics" data-target="an-lines"
+          data-note="Reports are SQL roll-ups over the raw attendance events — grouped by gym, branch, day or hour. Cheap to compute, and the same event stream later extends to revenue, retention cohorts and trainer performance without a migration.">
+          <div class="step-num">05 / 06</div>
+          <h3>Reports &amp; analytics</h3>
+          <p>Peak hours, busiest branch, retention trend, no-show rate — all derived from check-in data the gym is already generating, presented in a form an owner can act on.</p>
+          <ul><li>peak-hour analysis</li><li>branch comparison</li><li>CSV export</li></ul>
+        </article>
+
+        <article class="step" data-screen="roles" data-target="role-super"
+          data-note="JWT auth with role middleware: Super Admin → Gym Owner → Branch Staff → Member. Permissions are enforced at the API boundary, not merely hidden in the interface, so a crafted request from one gym cannot reach another gym's data.">
+          <div class="step-num">06 / 06</div>
+          <h3>Roles &amp; data separation</h3>
+          <p>Four roles with strict boundaries. You run the platform, owners run their gyms, staff run their branch, members see only themselves.</p>
+          <ul><li>4 roles</li><li>enforced server-side</li><li>audit trail</li></ul>
+        </article>
+      </div>
+
+      <!-- ---------- sticky stage ---------- -->
+      <div class="stage-col">
+        <div class="stage">
+          <div class="stage-badge"><b id="stageIndex">01</b> <span id="stageName">Admin dashboard</span></div>
+
+          <div class="screens">
+
+            <!-- 1 — dashboard -->
+            <div class="screen is-active" data-screen="dashboard">
+              <div class="app-frame">
+                <div class="app-topbar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="app-url">app.gymos.io/dashboard</span>
+                </div>
+                <div class="app-body">
+                  <aside class="app-side">
+                    <div class="side-brand"><span class="brand-mark">G</span> GymOS</div>
+                    <div class="side-item active">Dashboard</div>
+                    <div class="side-item">Check-ins</div>
+                    <div class="side-item">Members</div>
+                    <div class="side-item">Memberships</div>
+                    <div class="side-item">Reports</div>
+                    <div class="side-item">Branches</div>
+                    <div class="side-foot">
+                      <div class="avatar">SR</div>
+                      <div><b>Sara R.</b><small>Owner · Elite Fitness</small></div>
+                    </div>
+                  </aside>
+                  <main class="app-main">
+                    <div class="app-title-row"><h4>Gym overview</h4><span class="chip">Main Branch</span></div>
+                    <div class="stat-grid">
+                      <div class="stat-card"><small>Active members</small><b>1,248</b><em class="up">+4.2%</em></div>
+                      <div class="stat-card"><small>Check-ins today</small><b>312</b><em class="up">live</em></div>
+                      <div class="stat-card warn"><small>Expiring ≤ 7 days</small><b>27</b><em>reminders sent</em></div>
+                      <div class="stat-card"><small>Monthly revenue</small><b>18.4k</b><em class="up">+2.9%</em></div>
+                    </div>
+                    <div class="panel" data-spot="dash-chart">
+                      <div class="panel-head"><b>Attendance — last 7 days</b><span class="legend"><i></i>In <u></u>Out</span></div>
+                      <div class="bars">
+                        <div class="bar-col"><i style="--h:55%"></i><u style="--h:48%"></u><span>M</span></div>
+                        <div class="bar-col"><i style="--h:78%"></i><u style="--h:70%"></u><span>T</span></div>
+                        <div class="bar-col"><i style="--h:64%"></i><u style="--h:60%"></u><span>W</span></div>
+                        <div class="bar-col"><i style="--h:88%"></i><u style="--h:80%"></u><span>T</span></div>
+                        <div class="bar-col"><i style="--h:72%"></i><u style="--h:66%"></u><span>F</span></div>
+                        <div class="bar-col"><i style="--h:40%"></i><u style="--h:35%"></u><span>S</span></div>
+                        <div class="bar-col"><i style="--h:30%"></i><u style="--h:26%"></u><span>S</span></div>
+                      </div>
+                    </div>
+                  </main>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 — member profile -->
+            <div class="screen" data-screen="member">
+              <div class="app-frame">
+                <div class="app-topbar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="app-url">app.gymos.io/members/1042</span>
+                </div>
+                <div class="app-body">
+                  <main class="app-main">
+                    <div class="profile-hero">
+                      <div class="avatar lg">AK</div>
+                      <div class="profile-id">
+                        <h4>Ayesha Khan</h4>
+                        <small>#1042 · joined Mar 2026 · Main Branch</small>
+                        <div class="tags"><span class="tag ok">Active</span><span class="tag">Premium · Monthly</span></div>
+                      </div>
+                      <button class="btn btn-primary btn-sm" type="button" tabindex="-1">Check in</button>
+                    </div>
+                    <div class="two-col">
+                      <div class="panel">
+                        <div class="panel-head"><b>Membership</b></div>
+                        <div class="kv"><span>Plan</span><b>Premium Monthly</b></div>
+                        <div class="kv"><span>Started</span><b>04 Mar 2026</b></div>
+                        <div class="kv"><span>Renews</span><b class="ok-text">04 Sep 2026</b></div>
+                        <div class="progress"><i style="--w:72%"></i></div>
+                        <div class="kv"><span>9 days remaining</span></div>
+                      </div>
+                      <div class="panel">
+                        <div class="panel-head"><b>Recent activity</b></div>
+                        <div class="feed" data-spot="member-feed">
+                          <div class="feed-item"><span class="pin in"></span><div><b>Checked in</b><small>Today 07:42 · Main Branch</small></div></div>
+                          <div class="feed-item"><span class="pin out"></span><div><b>Checked out</b><small>Today 08:55 · 73 min session</small></div></div>
+                          <div class="feed-item"><span class="pin in"></span><div><b>Checked in</b><small>Yesterday 18:30 · Main Branch</small></div></div>
+                          <div class="feed-item"><span class="pin in"></span><div><b>Checked in</b><small>22 Aug 07:15 · Main Branch</small></div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </main>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 — memberships -->
+            <div class="screen" data-screen="memberships">
+              <div class="app-frame">
+                <div class="app-topbar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="app-url">app.gymos.io/memberships</span>
+                </div>
+                <div class="app-body">
+                  <main class="app-main">
+                    <div class="app-title-row"><h4>Membership management</h4><span class="chip accent">New membership</span></div>
+                    <table class="table">
+                      <thead><tr><th>Member</th><th>Plan</th><th>Status</th><th>Expires</th><th></th></tr></thead>
+                      <tbody>
+                        <tr><td><b>Ayesha Khan</b><small>#1042</small></td><td>Premium</td><td><span class="tag ok">Active</span></td><td>04 Sep</td><td class="link">Manage</td></tr>
+                        <tr><td><b>Bilal Ahmed</b><small>#0987</small></td><td>Standard</td><td><span class="tag warn">Expiring</span></td><td>29 Aug</td><td class="link">Renew</td></tr>
+                        <tr><td><b>Hina Tariq</b><small>#1105</small></td><td>Premium</td><td><span class="tag ok">Active</span></td><td>12 Oct</td><td class="link">Manage</td></tr>
+                        <tr><td><b>Omar Sheikh</b><small>#0764</small></td><td>Student</td><td><span class="tag bad">Expired</span></td><td>18 Aug</td><td class="link">Renew</td></tr>
+                        <tr><td><b>Zara Malik</b><small>#1210</small></td><td>Standard</td><td><span class="tag ok">Active</span></td><td>21 Sep</td><td class="link">Manage</td></tr>
+                      </tbody>
+                    </table>
+                    <div class="alert-strip" data-spot="ms-alert">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      <span><b>27 memberships expire within 7 days.</b> Reminder emails are scheduled nightly at 02:00.</span>
+                    </div>
+                  </main>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 — QR check-in -->
+            <div class="screen" data-screen="qr">
+              <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-head">
+                  <div class="avatar sm">AK</div>
+                  <div><b>Ayesha Khan</b><small>Premium · Active</small></div>
+                </div>
+                <div class="scanner" data-spot="qr-scan">
+                  <div class="scan-frame">
+                    <span class="corner tl"></span><span class="corner tr"></span>
+                    <span class="corner bl"></span><span class="corner br"></span>
+                    <div class="scan-line"></div>
+                  </div>
+                  <small>Scan the code at the entrance</small>
+                </div>
+                <div class="checkin-card">
+                  <div class="checkin-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <b>Checked in — 07:42</b>
+                    <small>Main Branch · Gate A · membership verified</small>
+                  </div>
+                </div>
+                <div class="phone-history">
+                  <small>Next</small>
+                  <div class="feed-item"><span class="pin out"></span><div><b>Check-out</b><small>logs automatically on exit scan</small></div></div>
+                </div>
+              </div>
+              <div class="gate-sign">
+                <div class="qr-matrix" aria-hidden="true"></div>
+                Branch entrance
+                <b>Signed rotating token</b>
+              </div>
+            </div>
+
+            <!-- 5 — analytics -->
+            <div class="screen" data-screen="analytics">
+              <div class="app-frame">
+                <div class="app-topbar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="app-url">app.gymos.io/reports</span>
+                </div>
+                <div class="app-body">
+                  <main class="app-main">
+                    <div class="app-title-row"><h4>Attendance &amp; revenue</h4><span class="chip">August 2026</span></div>
+                    <div class="stat-grid three">
+                      <div class="stat-card"><small>Avg. visits / member</small><b>3.4 / wk</b></div>
+                      <div class="stat-card"><small>Peak hour</small><b>6–8 PM</b></div>
+                      <div class="stat-card"><small>Retention (90d)</small><b>87%</b><em class="up">+3 pts</em></div>
+                    </div>
+                    <div class="panel">
+                      <div class="panel-head"><b>Visits by branch</b><span class="legend"><i></i>Main <u></u>DHA <s></s>Gulberg</span></div>
+                      <div class="lines" data-spot="an-lines">
+                        <svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+                          <polyline class="ln a" points="0,70 30,62 60,66 90,50 120,44 150,48 180,36 210,40 240,28 270,32 300,24"/>
+                          <polyline class="ln b" points="0,78 30,74 60,75 90,68 120,66 150,69 180,60 210,63 240,55 270,58 300,52"/>
+                          <polyline class="ln c" points="0,84 30,82 60,83 90,78 120,80 150,76 180,77 210,72 240,74 270,70 300,68"/>
+                        </svg>
+                        <div class="line-x"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div>
+                      </div>
+                    </div>
+                    <div class="mini-grid">
+                      <div class="mini-panel"><small>Busiest day</small><b>Thursday</b></div>
+                      <div class="mini-panel"><small>New members</small><b>+142</b></div>
+                      <div class="mini-panel"><small>No-show rate</small><b>−12%</b></div>
+                    </div>
+                  </main>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 — roles -->
+            <div class="screen" data-screen="roles">
+              <div class="app-frame">
+                <div class="app-topbar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="app-url">app.gymos.io/settings/access</span>
+                </div>
+                <div class="app-body">
+                  <main class="app-main">
+                    <div class="app-title-row"><h4>Roles &amp; access control</h4><span class="chip">Elite Fitness</span></div>
+                    <table class="table roles-table">
+                      <thead><tr><th>Role</th><th>Scope</th><th>Permissions</th></tr></thead>
+                      <tbody>
+                        <tr data-spot="role-super"><td><b>Super Admin</b><small>platform owner</small></td><td>All gyms</td><td><span class="tag">Onboard gyms</span><span class="tag">Billing</span><span class="tag">Global reports</span></td></tr>
+                        <tr><td><b>Gym Owner</b><small>Sara R.</small></td><td>Own gym</td><td><span class="tag">Branches</span><span class="tag">Staff</span><span class="tag">Plans</span></td></tr>
+                        <tr><td><b>Branch Staff</b><small>front desk</small></td><td>Assigned branch</td><td><span class="tag">Check-ins</span><span class="tag">Members</span></td></tr>
+                        <tr><td><b>Member</b><small>Ayesha K.</small></td><td>Own profile</td><td><span class="tag">QR pass</span><span class="tag">History</span></td></tr>
+                      </tbody>
+                    </table>
+                    <div class="alert-strip secure">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                      <span>Every request carries a JWT scoped to <code>gym_id → branch_id → role</code>. Cross-tenant reads fail at the API layer.</span>
+                    </div>
+                  </main>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /screens -->
+
+          <div class="callout" id="callout">
+            <div class="callout-label">How it's built</div>
+            <p id="calloutText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SCOPE ============================ -->
+<section class="pad rule" id="scope">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">Deliverables</p>
+      <h2>Every requirement in the brief, covered</h2>
+      <p class="section-sub">Twelve line items from Job #229 — each one designed into the screens above rather than bolted on at the end.</p>
+    </div>
+
+    <div class="scope-grid">
+      <div class="scope-card reveal"><div class="scope-idx">01</div><b>Multi-gym onboarding</b><small>Add a new gym with its own owner, plans and settings in minutes.</small></div>
+      <div class="scope-card reveal" style="--d:40ms"><div class="scope-idx">02</div><b>Gym &amp; branch management</b><small>Unlimited branches per gym, each with its own staff and QR code.</small></div>
+      <div class="scope-card reveal" style="--d:80ms"><div class="scope-idx">03</div><b>Member registration</b><small>Front-desk entry or member self-signup with photo and contact details.</small></div>
+      <div class="scope-card reveal" style="--d:120ms"><div class="scope-idx">04</div><b>Member profiles</b><small>Plan, status, renewal date and complete attendance history in one view.</small></div>
+      <div class="scope-card reveal"><div class="scope-idx">05</div><b>Membership management</b><small>Create plans, renew, upgrade, downgrade, freeze and cancel.</small></div>
+      <div class="scope-card reveal" style="--d:40ms"><div class="scope-idx">06</div><b>QR check-in / check-out</b><small>Scan at the entrance. Verified server-side, no hardware required.</small></div>
+      <div class="scope-card reveal" style="--d:80ms"><div class="scope-idx">07</div><b>Attendance tracking</b><small>Timestamped entry and exit events with session duration.</small></div>
+      <div class="scope-card reveal" style="--d:120ms"><div class="scope-idx">08</div><b>Admin &amp; staff dashboard</b><small>Live operational view, scoped to whichever branch the user runs.</small></div>
+      <div class="scope-card reveal"><div class="scope-idx">09</div><b>Expiry tracking &amp; alerts</b><small>Nightly sweep with automated email or SMS reminders before lapse.</small></div>
+      <div class="scope-card reveal" style="--d:40ms"><div class="scope-idx">10</div><b>Reports &amp; analytics</b><small>Peak hours, branch comparison, retention and revenue, exportable to CSV.</small></div>
+      <div class="scope-card reveal" style="--d:80ms"><div class="scope-idx">11</div><b>Role-based access</b><small>Super Admin, Gym Owner, Branch Staff and Member, enforced server-side.</small></div>
+      <div class="scope-card reveal" style="--d:120ms"><div class="scope-idx">12</div><b>Installable PWA</b><small>Works on any phone from a link. No app store review, no store fees.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ARCHITECTURE ============================ -->
+<section class="pad rule" id="architecture">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Architecture</p>
+      <h2>Boring where it should be, <br />strict where it matters.</h2>
+      <p class="section-sub">
+        Nothing exotic — a well-understood stack chosen so the system stays cheap to host,
+        easy to hand over and straightforward for any developer to maintain after launch.
+      </p>
+    </div>
+
+    <div class="arch-grid">
+      <div class="arch-card reveal">
+        <h3>Stack</h3>
+        <p>Proven, widely supported components. Final choices confirmed with you before Phase 1 starts.</p>
+        <div class="stack-row"><span>Frontend</span><b>React + TypeScript <em>· PWA shell</em></b></div>
+        <div class="stack-row"><span>Backend</span><b>Node.js REST API <em>· typed contracts</em></b></div>
+        <div class="stack-row"><span>Database</span><b>PostgreSQL <em>· tenant-scoped rows</em></b></div>
+        <div class="stack-row"><span>Auth</span><b>JWT + role middleware</b></div>
+        <div class="stack-row"><span>Scheduled jobs</span><b>Nightly expiry sweep, reminders</b></div>
+        <div class="stack-row"><span>Notifications</span><b>Transactional email <em>· SMS optional</em></b></div>
+        <div class="stack-row"><span>Hosting</span><b>Single VPS or managed cloud</b></div>
+        <div class="stack-row"><span>Handover</span><b>Source, docs, deployment runbook</b></div>
+      </div>
+
+      <div class="arch-card reveal" style="--d:80ms">
+        <h3>Data hierarchy</h3>
+        <p>Every record inherits its tenant from the level above it. That single rule is what makes multi-gym isolation reliable instead of hopeful.</p>
+        <div class="tenant-flow">
+          <div class="tf-node root">Platform<small>you — every gym, billing, global reports</small></div>
+          <div class="tf-link"></div>
+          <div class="tf-node tf-d1">Gym<small>owner, plans, branding · <code>gym_id</code></small></div>
+          <div class="tf-link"></div>
+          <div class="tf-node tf-d2">Branch<small>staff, entrance QR · <code>branch_id</code></small></div>
+          <div class="tf-link"></div>
+          <div class="tf-node tf-d3">Members · Memberships · Attendance<small>scoped to their branch and gym by construction</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TIMELINE ============================ -->
+<section class="pad rule" id="timeline">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">Delivery plan</p>
+      <h2>Eight weeks, five phases</h2>
+      <p class="section-sub">You see working software at the end of every phase — not a single reveal at the end of the project.</p>
+    </div>
+
+    <div class="tl-track">
+      <div class="tl-phase reveal">
+        <div class="tl-bar"></div>
+        <span>Weeks 1–2</span><b>Foundation</b>
+        <small>Multi-gym architecture, roles and data separation, gym and branch onboarding.</small>
+      </div>
+      <div class="tl-phase reveal" style="--d:60ms">
+        <div class="tl-bar"></div>
+        <span>Weeks 3–4</span><b>Core modules</b>
+        <small>Member registration, profiles, membership plans, renewals and expiry tracking.</small>
+      </div>
+      <div class="tl-phase reveal" style="--d:120ms">
+        <div class="tl-bar"></div>
+        <span>Weeks 5–6</span><b>QR attendance</b>
+        <small>Per-branch token generation, check-in and check-out flow, attendance logging.</small>
+      </div>
+      <div class="tl-phase reveal" style="--d:180ms">
+        <div class="tl-bar"></div>
+        <span>Week 7</span><b>Dashboards</b>
+        <small>Admin and staff dashboards, reporting, automated reminders, PWA packaging.</small>
+      </div>
+      <div class="tl-phase reveal" style="--d:240ms">
+        <div class="tl-bar"></div>
+        <span>Week 8</span><b>QA &amp; launch</b>
+        <small>Test pass, deployment, staff training, documentation and handover.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INVESTMENT ============================ -->
+<section class="pad rule" id="investment">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">Investment</p>
+      <h2>One fixed price for the MVP</h2>
+      <p class="section-sub">No hourly meter, no surprise line items. If the scope changes, we price the change before any work starts on it.</p>
+    </div>
+
+    <div class="invest">
+      <div class="price-card reveal">
+        <div class="price-label">Fixed MVP quotation</div>
+        <div class="price-amount"><b>PKR 6,00,000</b><span>(6 lac) · negotiable on final scope</span></div>
+        <p class="price-note">
+          Covers all twelve deliverables, the QR attendance module and the PWA build.
+          Billed against phase milestones, so payment tracks delivered work.
+        </p>
+        <ul class="price-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>All 12 scope items, QR attendance and PWA included</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Milestone-based payments across the five phases</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Two weeks of free post-launch support and bug fixes</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Full source code, documentation and deployment runbook</span></li>
+        </ul>
+      </div>
+
+      <div class="assure">
+        <div class="assure-card reveal" style="--d:60ms">
+          <h3>Built to be extended, not replaced</h3>
+          <p>The MVP is designed so the obvious next steps — online payments, trainer scheduling, class bookings, a member mobile app — attach to the existing data model instead of forcing a rewrite.</p>
+        </div>
+        <div class="assure-card reveal" style="--d:120ms">
+          <h3>You own everything</h3>
+          <p>Source code, database schema and infrastructure config are yours at handover, along with a runbook that lets any developer deploy and maintain the system.</p>
+          <p>No lock-in to us and no proprietary layer sitting between you and your own data.</p>
+        </div>
+        <div class="assure-card reveal" style="--d:180ms">
+          <h3>Track record</h3>
+          <p>Previously delivered <b>Menuva</b> and <b>JawabAI</b> — both multi-tenant products with real users. A live walkthrough of either is available on request.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<footer class="contact" id="contact">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="container contact-inner">
+    <p class="eyebrow" style="justify-content:center">Next step</p>
+    <h2>Let's get your first gym online.</h2>
+    <p>
+      A 20-minute call is enough to confirm scope, lock the timeline and start Phase 1.
+      Portfolio walkthrough and the full written quotation are available on request.
+    </p>
+    <div class="contact-cta">
+      <a class="btn btn-primary btn-lg" href="mailto:muhammadjawadhaider00@gmail.com?subject=GymOS%20%E2%80%94%20Job%20%23229%20proposal">Email the team</a>
+      <a class="btn btn-ghost btn-lg" href="#product">Review the walkthrough again</a>
+    </div>
+    <div class="contact-meta">
+      <span><a href="mailto:muhammadjawadhaider00@gmail.com">muhammadjawadhaider00@gmail.com</a></span>
+      <span>Proposal for Job #229</span>
+      <span>Submitted ahead of the 27 Aug deadline</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
